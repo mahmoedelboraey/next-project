@@ -15,7 +15,7 @@ function NavBar() {
           <Link class="nav-link active" aria-current="page" href="/Home">Home</Link>
         </li>
         <li class="nav-item">
-          <Link class="nav-link" href="/product">product</Link>
+          <Link class="nav-link" href="/products">product</Link>
         </li>
         <li class="nav-item">
           <Link class="nav-link" href="/about">about us</Link>

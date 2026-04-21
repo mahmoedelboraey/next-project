@@ -11,7 +11,7 @@ function Form() {
   })
   useEffect(() => {
     if (id) {
-      fetch(`https://dummyjson.com/products/${id}`)
+      fetch(`/api/products/${id}`)
         .then(res => res.json())
         .then(data => {
           setFormData({
@@ -19,23 +19,28 @@ function Form() {
             price: data.price
           })
         })
+        .catch(err => console.error("Failed to fetch product:", err))
     }
   }, [id])
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
     })
   }
+
   const handleSubmit = (e) => {
     e.preventDefault()
 
     if (id) {
-      router.push(`/product?updatedId=${id}&title=${encodeURIComponent(formData.title)}&price=${formData.price}`)
+
+      router.push(`/products?updatedId=${id}&title=${encodeURIComponent(formData.title)}&price=${formData.price}`)
     } else {
-      router.push(`/product?newTitle=${encodeURIComponent(formData.title)}&newPrice=${formData.price}`)
+      router.push(`/products?newTitle=${encodeURIComponent(formData.title)}&newPrice=${formData.price}`)
     }
   }
+
   return (
     <div className="container mt-5" style={{ maxWidth: '500px' }}>
       <h2 className="mb-4">{id ? "✏️ Edit Product" : "➕ Add Product"}</h2>
@@ -71,7 +76,7 @@ function Form() {
           <button
             className="btn btn-outline-secondary px-4"
             type="button"
-            onClick={() => router.push('/product')}
+            onClick={() => router.push('/products')}
           >
             Cancel
           </button>
@@ -80,4 +85,5 @@ function Form() {
     </div>
   )
 }
+
 export default Form
