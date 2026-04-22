@@ -56,7 +56,7 @@ export default function NewsPage({ news, fetchedAt }) {
     const random = news[Math.floor(Math.random() * news.length)];
     setToasts((prev) => [
       ...prev,
-      { id: Date.now(), message: `📰 ${random.title}` },
+      { id: Date.now(), message: ` ${random.title}` },
     ]);
   };
 
@@ -66,7 +66,7 @@ export default function NewsPage({ news, fetchedAt }) {
 
   return (
     <div style={{ padding: "2rem", fontFamily: "sans-serif" }}>
-      <h1>📰 Latest News</h1>
+      <h1> Latest News</h1>
       <p style={{ color: "#888", fontSize: "0.85rem" }}>
         SSR — rendered at: {new Date(fetchedAt).toLocaleString()} (every
         request is fresh)
@@ -84,7 +84,7 @@ export default function NewsPage({ news, fetchedAt }) {
           marginBottom: "1.5rem",
         }}
       >
-        🔔 Show Random News Toast
+         Show Random News Toast
       </button>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>

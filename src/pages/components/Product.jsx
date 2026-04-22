@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
+import { useRouter } from 'next/router'
 
-function Product({ products, onDelete, onEdit, onAdd, search, setSearch }) {
+function Product({ products, onDelete, onEdit, onAdd, search, setSearch, isLoggedIn }) {
+  const router = useRouter()
   const [expanded, setExpanded] = useState({})
   const chunkSize = 3;
   const groupedProducts = [];
@@ -8,20 +10,24 @@ function Product({ products, onDelete, onEdit, onAdd, search, setSearch }) {
   for (let i = 0; i < products.length; i += chunkSize) {
     groupedProducts.push(products.slice(i, i + chunkSize));
   }
+
   const toggle = (id) => {
     setExpanded(prev => ({
       ...prev,
       [id]: !prev[id]
     }))
   }
+
   return (
     <div className="position-relative">
+
+    
       <button
-        onClick={onAdd}
-        className="btn btn-info position-absolute"
+        onClick={isLoggedIn ? onAdd : () => router.push('/login')}
+        className={`btn ${isLoggedIn ? 'btn-info' : 'btn-secondary'} position-absolute`}
         style={{ right: "-20px", top: "-40px" }}
       >
-        + Add Product
+        {isLoggedIn ? "+ Add Product" : "Login to Add"}
       </button>
 
       <div className='d-flex justify-content-center'>
@@ -33,6 +39,13 @@ function Product({ products, onDelete, onEdit, onAdd, search, setSearch }) {
           onChange={(e) => setSearch(e.target.value)}
         />
       </div>
+
+      {!isLoggedIn && (
+        <div className="alert alert-warning text-center mb-3">
+           You are viewing <strong>4 products only</strong>. 
+          <a href="/login" className="ms-2 fw-bold">Login</a> to see all products and manage them.
+        </div>
+      )}
 
       {groupedProducts.length === 0 ? (
         <div className="text-center mt-5">
@@ -83,18 +96,23 @@ function Product({ products, onDelete, onEdit, onAdd, search, setSearch }) {
                               </button>
                             )}
                           </div>
+
                           <div className="d-flex mb-3 me-3 justify-content-end">
                             <button
                               className="btn btn-info btn-sm ms-2"
-                              onClick={() => onEdit(item._id)}
+                              onClick={() => isLoggedIn ? onEdit(item._id) : router.push('/login')}
+                              disabled={!isLoggedIn}
+                              title={!isLoggedIn ? "Login to edit" : ""}
                             >
-                              Edit
+                              {isLoggedIn ? "Edit" : "locked"}
                             </button>
                             <button
                               className="btn btn-danger btn-sm ms-2"
-                              onClick={() => onDelete(item._id)}
+                              onClick={() => isLoggedIn ? onDelete(item._id) : router.push('/login')}
+                              disabled={!isLoggedIn}
+                              title={!isLoggedIn ? "Login to delete" : ""}
                             >
-                              Delete
+                              {isLoggedIn ? "Delete" : "locked"}
                             </button>
                           </div>
                         </div>
@@ -105,6 +123,7 @@ function Product({ products, onDelete, onEdit, onAdd, search, setSearch }) {
               </div>
             ))}
           </div>
+
           <button
             className="carousel-control-prev"
             type="button"
